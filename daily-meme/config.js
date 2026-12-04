@@ -17,7 +17,8 @@
 // 5. Incolla chiave e ID qui sotto.
 window.DAILY_MEME_CONFIG = {
   CLIENT_ID: "941223482004-6de1jecbua0r8ke60p1me1j0u7p0a22g.apps.googleusercontent.com",
-  FOLDER_ID: "1dlx0Bw7742sXrqiZitMpebQ1kWajdD4X",
+  FOLDER_ID: "1o4m-ZuEp4lq7C38DSfNS_Kmd5WIuH0ih",
   // se true, il meme cambia ogni giorno in ordine; se false e' casuale a ogni apertura
   DAILY: true
 };
+
