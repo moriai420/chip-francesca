@@ -1759,8 +1759,8 @@ const FORTUNES = [
 ];
 
 const EGG_MESSAGES = {
-  led: "hai trovato il segreto n.1 ✦ nessuno sa che l'hai trovato. tranne me. ti voglio bene.",
-  title: "segreto n.2 ★ ti voglio bene, sei una persona speciale per me( ˘ ³˘)♥"
+  led: "hai trovato il segreto n.1 ✦ ti voglio bene <3  (indizio per il segretro n2= up baby)",
+  title: "segreto n.2 ★ non odi veramente gli uomini, odi il pensiero che nel migliore dei casi dovrai passare la tua vita con un umano di sesso maschile molto probabilmente senza un cervello ( ˘ ³˘)♥"
 };
 
 (() => {
