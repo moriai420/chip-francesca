@@ -180,7 +180,7 @@ function setupPlus(btnId, panelId, onOpen) {
 // ==========================================
 // CODICE INIZIALE + EFFETTO BAKA (2s)
 // ==========================================
-const SECRET_CODE = "0712"; // Cambia qui il codice segreto
+const SECRET_CODE = "0812"; // Cambia qui il codice segreto
 
 const lockScreen = document.getElementById("lockScreen");
 const secretCodeInput = document.getElementById("secretCodeInput");
@@ -1836,11 +1836,9 @@ const EGG_MESSAGES = {
 })();
 // ===== EXTRAS 3 (personalizza le costanti qui) =====
 (() => {
-  const FRIEND_SINCE = "2022-07-08"; // metti qui la data (AAAA-MM-GG) per mostrare il contatore "insieme da"
+  const FRIEND_SINCE = "2025-11-22"; // metti qui la data (AAAA-MM-GG) per mostrare il contatore "insieme da"
   const VOUCHERS = ["1 abbraccio stritolante", "1 serata film (scelgo io, no lamentele)", "1 sushi offerto", "1 call senza interruzioni", "1 consiglio non richiesto (valido per sempre)", "1 'va bene amo' a comando", "1 foto in un photobooth vero", "1 uscita improvvisa, no scuse"];
   const BUCKET = ["mangiare sushi insieme", "maratona di film con tutti gli snack", "tornare al mare", "un viaggio solo noi due", "una foto in un photobooth vero", "un concerto", "una serata senza telefono (ci proviamo)"];
-  const QUIZ = [];
-  const END = [[3, "mmm... ripassa la chat baka ＞︿＜"], [6, "non male! ma potevi fare meglio (¬_¬)"], [8, "wow, mi conosci davvero! ♥"], [10, "perfetta. sei la mia persona. non c'è altro da dire ★"]];
 
   const $ = (id) => document.getElementById(id);
   const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
@@ -1855,55 +1853,10 @@ const EGG_MESSAGES = {
     const days = Math.floor((n - a) / 864e5);
     let y = n.getFullYear() - a.getFullYear(), m = n.getMonth() - a.getMonth();
     if (m < 0 || (m === 0 && n.getDate() < a.getDate())) { y--; m += 12; }
-    const box = mk("div", "countdown"); box.innerHTML = `ci conosciamo da <strong>${days}</strong> giorni (${y} anni e ${(m + 12) % 12} mesi) ♥`;
+    const box = mk("div", "countdown"); box.innerHTML = `ci conosciamo da <strong>${days}</strong> giorni (${y} anni e ${(m + 12) % 12} mesi, più o meno) ♥`;
     lb.prepend(box);
   }
 
-  // sezioni BOX: gestite nel blocco "8. TODO & TIMER" in fondo al file
-
-  // QUIZ
-  const qz = $("quizArea");
-  if (qz) {
-    let i = 0, score = 0;
-    const shuf = (a) => a.map((v, k) => [Math.random(), k]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
-    const render = () => {
-      qz.innerHTML = "";
-      if (i >= QUIZ.length) {
-        const best = Math.max(get("francesca_quiz_best_v1", 0), score); set("francesca_quiz_best_v1", best);
-        const w = mk("div", "quiz-end"); w.append(mk("div", "quiz-score", `${score}/${QUIZ.length}`), mk("p", "", END.find((e) => score <= e[0])[1]), mk("p", "helper-text", `record: ${best}/${QUIZ.length}`));
-        const r = mk("button", "retro-btn pink-accent", "RIFAI"); r.type = "button"; r.onclick = () => { i = 0; score = 0; render(); };
-        w.append(r); qz.append(w); return;
-      }
-      const [q, opts, ok, fb] = QUIZ[i];
-      const pr = mk("div", "quiz-prog"); pr.append(mk("span", "", `domanda ${i + 1}/${QUIZ.length}`), mk("span", "", `punti: ${score}`));
-      const ul = mk("div", "quiz-opts"), f = mk("div", "quiz-fb"), btns = [];
-      shuf(opts).forEach((oi) => {
-        const b = mk("button", "retro-btn", opts[oi]); b.type = "button"; btns.push([b, oi]);
-        b.onclick = () => {
-          btns.forEach(([x, k]) => { x.disabled = true; if (k === ok) x.classList.add("ok"); else if (x === b) x.classList.add("no"); });
-          if (oi === ok) { score++; buzz(20); } else buzz([30, 40, 30]);
-          f.textContent = fb; f.classList.add("show");
-          const nx = mk("button", "retro-btn green-accent full-width", i + 1 < QUIZ.length ? "AVANTI ▶" : "VEDI RISULTATO"); nx.type = "button"; nx.onclick = () => { i++; render(); }; f.after(nx);
-        };
-        ul.append(b);
-      });
-      qz.append(pr, mk("div", "quiz-q", q), ul, f);
-    };
-    render();
-  }
-
-  // BUONI
-  const vl = $("voucherList");
-  if (vl) {
-    const used = get("francesca_vouchers_v1", {});
-    VOUCHERS.forEach((v, idx) => {
-      const row = mk("div", "vch"), left = mk("span", "", v), btn = mk("button", "retro-btn small-btn pink-accent", "RISCATTA");
-      btn.type = "button"; const small = mk("small");
-      const paint = () => { row.classList.toggle("used", !!used[idx]); if (used[idx]) { small.textContent = "riscattato il " + used[idx]; btn.style.display = "none"; } };
-      btn.onclick = () => { if (confirm("riscattare questo buono? poi non si torna indietro ♥")) { used[idx] = new Date().toLocaleDateString("it-IT"); set("francesca_vouchers_v1", used); buzz(40); paint(); } };
-      left.append(small); row.append(left, btn); vl.append(row); paint();
-    });
-  }
 
   // BUCKET LIST
   const bl = $("bucketList");

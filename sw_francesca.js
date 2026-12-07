@@ -1,8 +1,35 @@
-const V = "softsignal-francesca-v3";
-const CORE = ["./", "style_francesca.css", "app_francesca.js", "suonerie_francesca.js", "manifest_francesca.json", "assets/foto/icon-192.png", "assets/foto/icon-512.png", "tamagochi/pou_francesca.html", "tamagochi/pou_francesca.css", "tamagochi/pou_francesca.js", "mama/mama.html", "mama/mama.css", "mama/mama.js", "games/index.html", "games/galaga.html", "games/peggle.html", "games/block-blaster.html", "daily-meme/daily-meme.html", "daily-meme/daily-meme.css", "daily-meme/daily-meme.js", "daily-meme/config.js"];
-self.addEventListener("install", (e) => { e.waitUntil(caches.open(V).then((c) => Promise.all(CORE.map((u) => c.add(u).catch(() => {})))).then(() => self.skipWaiting())); });
-self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== V).map((x) => caches.delete(x)))).then(() => self.clients.claim())); });
-self.addEventListener("fetch", (e) => {
-  if (e.request.method !== "GET") return;
-  e.respondWith(fetch(e.request).then((r) => { if (r.ok && new URL(e.request.url).origin === location.origin) { const cp = r.clone(); caches.open(V).then((c) => c.put(e.request, cp)); } return r; }).catch(() => caches.match(e.request)));
+// Service worker di FRANCESCA'S: tutta la logica e' in extras/sw-core.js (uguale per tutti i siti).
+// Quando aggiorni il sito alza "version": i telefoni scaricano i file nuovi.
+importScripts("extras/sw-core.js");
+SS_SW({
+  id: "francesca",
+  version: 6,
+  core: [
+  "./",
+  "index.html",
+  "index_francesca.html",
+  "style_francesca.css",
+  "app_francesca.js",
+  "diario-foto.js",
+  "suonerie_francesca.js",
+  "manifest_francesca.json",
+  "config.js",
+  "site-config.js?v=3",
+  "extras/extras.js?v=3",
+  "extras/extras.css?v=3",
+  "readme/readme.js?v=3",
+  "readme/readme_francesca.css?v=3",
+  "games/index.html",
+  "games/galaga.html",
+  "games/peggle.html",
+  "games/block-blaster.html",
+  "daily-meme/daily-meme.html",
+  "daily-meme/daily-meme.css",
+  "daily-meme/daily-meme.js",
+  "daily-meme/config.js",
+  "daily-meme/bottone.js",
+  "tamagochi/pou_francesca.html",
+  "tamagochi/pou_francesca.css",
+  "tamagochi/pou_francesca.js"
+]
 });

@@ -16,7 +16,8 @@
   <link rel="manifest" href="manifest_francesca.json" />
   <link rel="apple-touch-icon" href="assets/foto/icon-192.png" />
   <link rel="stylesheet" href="style_francesca.css" />
-  <link rel="stylesheet" href="readme/readme_francesca.css?v=2" />
+  <link rel="stylesheet" href="readme/readme_francesca.css?v=3" />
+  <link rel="stylesheet" href="extras/extras.css?v=3" />
 </head>
 <body class="leopard-bg">
   <div id="lockScreen" class="lock-overlay">
@@ -384,33 +385,56 @@
 
  <!-- LUOGHI: entrambi dentro #box-places così appaiono insieme quando clicchi LUOGHI -->
 
-  <div id="placesList" class="places-list"></div>
-  <hr class="box-sep" />
+          <div id="box-places" class="box-sec">
+            <div id="placesList" class="places-list"></div>
+            <hr class="box-sep" />
 
-  <h3 class="box-title">our maps☆ - japan</h3>
-  <div class="places-map-box">
-    <p class="helper-text">mappa posti da visitare in japan :x</p>
-    <a
-      href="https://maps.app.goo.gl/Z8WpcupBGokrsPoN8"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="retro-btn pink-accent full-width"
-      style="text-decoration: none; display: block; text-align: center; margin-bottom: 10px;"
-    >
-      ↗ APRI SU MAPS
-    </a>
-    <iframe
-      id="mapsEmbedFrameJapan"
-      src=""
-      title="Mappa luoghi Giappone"
-      class="maps-embed-iframe"
-      loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade"
-    ></iframe>
-  </div>
-  <div id="placesListJapan" class="places-list"></div>
-</div>
+            <h3 class="box-title">our maps☆ - japan</h3>
+            <div class="places-map-box">
+              <p class="helper-text">mappa posti da visitare in japan :x</p>
+              <a
+                href="https://maps.app.goo.gl/Z8WpcupBGokrsPoN8"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="retro-btn pink-accent full-width"
+                style="text-decoration: none; display: block; text-align: center; margin-bottom: 10px;"
+              >
+                ↗ APRI SU MAPS
+              </a>
+              <iframe
+                id="mapsEmbedFrameJapan"
+                src=""
+                title="Mappa luoghi Giappone"
+                class="maps-embed-iframe"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+            <div id="placesListJapan" class="places-list"></div>
 
+            <hr class="box-sep" />
+
+            <h3 class="box-title">playlist per la fra (cosi' inizi ad ascoltare musica vera)</h3>
+            <div class="places-map-box">
+              <p class="helper-text">enjoy :x</p>
+              <a
+                href="https://open.spotify.com/playlist/5FkArqiskcbQ106GqO3kG1?si=f5b50a8350e24acf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="retro-btn pink-accent full-width"
+                style="text-decoration: none; display: block; text-align: center; margin-bottom: 10px;"
+              >
+                ↗ APRI SU SPOTIFY
+              </a>
+              <iframe
+                title="Spotify"
+                class="maps-embed-iframe"
+                src="https://open.spotify.com/embed/playlist/5FkArqiskcbQ106GqO3kG1?utm_source=generator"
+                style="width:100%; height:152px; border:0; border-radius:12px; display:block; margin-bottom:10px;"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+              ></iframe>
+            </div>
 <!-- playlist diu mori per fra -->
 
 <div id="placesList" class="places-list"></div>
@@ -457,6 +481,12 @@
               <div class="diary-actions">
                 <button type="button" id="ringPlayBtn" class="retro-btn">▶ ANTEPRIMA</button>
                 <button type="button" id="ringMakeBtn" class="retro-btn green-accent">✂ CREA SUONERIA</button>
+              </div>
+
+              <div class="yt-box" style="margin-top:10px;">
+                <input type="url" id="ytUrlInput" class="retro-select" placeholder="Incolla link YouTube..." />
+                <button type="button" id="ytConvertBtn" class="retro-btn green-accent full-width" style="margin-top:6px;">▶ CARICA LINK YOUTUBE</button>
+                <p id="ytStatus" class="helper-text" role="status" style="margin-top:6px;"></p>
               </div>
             </div>
 
@@ -546,7 +576,9 @@
 
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="config.js"></script>
-  <script src="readme/readme.js?v=2"></script>
+  <script src="site-config.js?v=3"></script>
+  <script src="extras/extras.js?v=3"></script>
+  <script src="readme/readme.js?v=3"></script>
   <script src="diario-foto.js"></script>
   <script src="app_francesca.js"></script>
   <script src="suonerie_francesca.js"></script>
