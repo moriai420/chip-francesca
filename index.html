@@ -251,6 +251,7 @@
 
           <!-- Game 4: Giochi extra (Galaga, Peggle, Block Blaster) -->
           <div id="game-extra" class="game-box">
+            <button type="button" id="backToGamesBtn" class="retro-btn small-btn pink-accent" style="margin-bottom:8px;">← TORNA AI GIOCHI</button>
             <iframe
               id="extraFrame"
               src="games/index.html"
@@ -311,7 +312,7 @@
         </div>
       </section>
 
-      <!-- 6. BOX (STRUMENTI UTILI PER LEI - SENZA BUONI E SENZA PERLE) -->
+     <!-- 6. BOX (STRUMENTI UTILI PER LEI) -->
       <section id="tab-box" class="panel">
         <div class="window-header">
           <span class="win-title">✉ TOOLBOX.DIR</span>
@@ -322,10 +323,11 @@
             <button type="button" class="retro-btn pink-accent active-sub" data-box="todo">TODO</button>
             <button type="button" class="retro-btn green-accent" data-box="sites">SITES</button>
             <button type="button" class="retro-btn" data-box="places">LUOGHI</button>
+            <button type="button" class="retro-btn" data-box="photo">PHOTO</button>
             <button type="button" class="retro-btn" data-box="suonerie">SUONERIE</button>
           </div>
 
-          <!-- TODO: checklist + appunti in un'unica lista, con data/ora e calendario -->
+          <!-- TODO -->
           <div id="box-todo" class="box-sec active">
             <div class="add-bar">
               <div>
@@ -361,7 +363,7 @@
             <p class="helper-text" style="margin-top:8px;">le attività con data si possono salvare in calendario (.ics o Google Calendar): se Notion Calendar è collegato al tuo calendario, le vedi anche lì.</p>
           </div>
 
-         <!-- SITES: salva siti con icona personalizzata o automatica -->
+          <!-- SITES -->
           <div id="box-sites" class="box-sec">
             <div class="add-bar">
               <h3 class="box-title" style="margin:0;">(￣_￣|||) sites</h3>
@@ -381,9 +383,8 @@
 
             <div id="sitesGrid" class="sites-grid"></div>
           </div>
-          
- <!-- LUOGHI: entrambi dentro #box-places così appaiono insieme quando clicchi LUOGHI -->
 
+          <!-- LUOGHI -->
           <div id="box-places" class="box-sec">
             <div id="placesList" class="places-list"></div>
             <hr class="box-sep" />
@@ -434,33 +435,22 @@
                 loading="lazy"
               ></iframe>
             </div>
-<!-- playlist diu mori per fra -->
+          </div>
 
-<div id="placesList" class="places-list"></div>
-  <hr class="box-sep" />
+          <!-- PHOTO: photobooth -->
+          <div id="box-photo" class="box-sec">
+            <h3 class="box-title">photobooth y2k</h3>
+            <iframe
+              id="vintageBoothFrame"
+              src="https://www.littlevintagephotobooth.com/"
+              title="photobooth"
+              allow="camera; clipboard-write"
+              loading="lazy"
+              class="vintage-booth-iframe"
+            ></iframe>
+          </div>
 
-  <h3 class="box-title">playlist per la fra (cosi' inizi ad ascoltare musica vera)</h3>
-  <div class="places-map-box">
-    <p class="helper-text">enjoy :x</p>
-    <a
-      href="https://open.spotify.com/playlist/5FkArqiskcbQ106GqO3kG1?si=f5b50a8350e24acf"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="retro-btn pink-accent full-width"
-      style="text-decoration: none; display: block; text-align: center; margin-bottom: 10px;"
-    >
-      ↗ APRI SU SPOTIFY
-    </a>
-   <iframe
-    title="Spotify"
-    class="maps-embed-iframe"
-    src="https://open.spotify.com/embed/playlist/5FkArqiskcbQ106GqO3kG1?utm_source=generator"
-    style="width:100%; height:152px; border:0; border-radius:12px; display:block; margin-bottom:10px;"
-    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-    loading="lazy"
-></iframe>
-
-<!-- SUONERIE: taglia un audio (29 s) e salvalo come suoneria iPhone -->
+          <!-- SUONERIE -->
           <div id="box-suonerie" class="box-sec">
             <h3 class="box-title">suonerie ♪</h3>
             <p class="helper-text">carica un audio (mp3, m4a, wav, ogg... anche un video), scegli quale pezzo tenere e crea la tua suoneria da 29 secondi.</p>
@@ -489,7 +479,7 @@
               </div>
             </div>
 
-           <a href="https://online-audio-converter.com/it/" target="_blank" rel="noopener noreferrer" class="retro-btn full-width rg-dl">♪ converti file </a>
+            <a href="https://online-audio-converter.com/it/" target="_blank" rel="noopener noreferrer" class="retro-btn full-width rg-dl">♪ converti file </a>
             <a href="https://snapany.com" target="_blank" rel="noopener noreferrer" class="retro-btn full-width rg-dl">♪ converti URL (yt) in mp3 </a>
             <p id="ringStatus" class="helper-text rg-status" role="status"></p>
 

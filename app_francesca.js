@@ -14,8 +14,8 @@ const TRACKS = [
 const MEMORIES = [
   {
     id: "mem-1",
-    title: "berlin <3",
-    date: "school trip 2025",
+    title: "san vincenzo <3",
+    date: "summer 2026",
     thumb: "assets/foto/mare1.jpg",
     photos: [
       "assets/foto/mare1.jpg",
@@ -24,29 +24,12 @@ const MEMORIES = [
       "assets/foto/mare4.jpg",
       "assets/foto/mare5.jpg",
     ],
-    description: "berlin loved us <3",
+    description: "sun and food <3",
     trackId: "song-1"
-  },
-  {
-    id: "mem-2",
-    title: "münchen(‾◡◝)",
-    date: "autunno 2025",
-    thumb: "assets/foto/citta1.jpg",
-    photos: [
-      "assets/foto/citta1.jpg",
-      "assets/foto/citta2.jpg",
-      "assets/foto/citta3.jpg",
-      "assets/foto/citta4.jpg",
-      "assets/foto/citta5.jpg",
-      "assets/foto/citta6.jpg",
-      "assets/foto/citta7.jpg",
-    ],
-    description: "beeeeeeeer ( •̀ ω •́ )✧",
-    trackId: "song-2"
   }
 ];
 
-// ==========================================
+//=======================
 // 1b. HELPER CONDIVISI (storage, IndexedDB, pannelli "+")
 // ==========================================
 const byId = (id) => document.getElementById(id);
@@ -166,7 +149,8 @@ function setupPlus(btnId, panelId, onOpen) {
 // ==========================================
 // CODICE INIZIALE + EFFETTO BAKA (2s)
 // ==========================================
-const SECRET_CODE = "0812"; // Cambia qui il codice segreto
+const SECRET_CODE = (window.SITE && window.SITE.unlockCode) || "0812";
+const UNLOCK_KEY = "francesca_unlocked_session_v1";
 
 const lockScreen = document.getElementById("lockScreen");
 const secretCodeInput = document.getElementById("secretCodeInput");
@@ -175,6 +159,19 @@ const bakaFlash = document.getElementById("bakaFlash");
 
 let bakaTimer = null;
 
+function applyUnlockedState() {
+  document.body.classList.remove("is-locked");
+  if (lockScreen) {
+    lockScreen.classList.add("unlocked");
+    lockScreen.style.display = "none";
+  }
+}
+
+try {
+  if (sessionStorage.getItem(UNLOCK_KEY) === "1") {
+    applyUnlockedState();
+  }
+} catch {}
 
 function triggerBaka() {
   if (!bakaFlash) return;
@@ -191,8 +188,8 @@ function tryUnlock() {
   if (val === SECRET_CODE) {
     clearTimeout(bakaTimer);
     if (bakaFlash) bakaFlash.classList.remove("show");
-    document.body.classList.remove("is-locked");
-    if (lockScreen) lockScreen.classList.add("unlocked");
+    try { sessionStorage.setItem(UNLOCK_KEY, "1"); } catch {}
+    applyUnlockedState();
   } else {
     secretCodeInput.value = "";
     secretCodeInput.focus();
@@ -210,7 +207,6 @@ if (secretCodeInput) {
   });
   secretCodeInput.focus();
 }
-
 // ==========================================
 // 2. OROLOGIO & NAVIGAZIONE SCHEDE
 // ==========================================
@@ -241,6 +237,14 @@ function syncArcadeLayout() {
     tamaBox.classList.contains("active-game")
   );
   document.body.classList.toggle("arcade-expanded", isTamaOpen);
+}
+
+const backToGamesBtn = document.getElementById("backToGamesBtn");
+if (backToGamesBtn) {
+  backToGamesBtn.addEventListener("click", () => {
+    const extraFrame = document.getElementById("extraFrame");
+    if (extraFrame) extraFrame.src = "games/index.html";
+  });
 }
 
 const navExtraGameBtn = document.getElementById("game-extra");
@@ -1626,27 +1630,28 @@ renderDiaryEntries();
     }
   }, { passive: true });
 
-  // 2. countdown a compleanno
- const letterBody = document.querySelector("#tab-letter .panel-body");
-if (letterBody) {
-  const box = document.createElement("div");
-  box.className = "countdown";
+ // 2. countdown a compleanno (8 dicembre - mese 11 in JS)
+  const letterBody = document.querySelector("#tab-letter .panel-body");
+  if (letterBody) {
+    const box = document.createElement("div");
+    box.className = "countdown";
 
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const targetYear = (now.getMonth() > 12 || (now.getMonth() === 12 && now.getDate() > 8))
-    ? now.getFullYear() + 1
-    : now.getFullYear();
-  const targetDate = new Date(targetYear, 12, 8);
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const targetYear = (now.getMonth() > 11 || (now.getMonth() === 11 && now.getDate() > 8))
+      ? now.getFullYear() + 1
+      : now.getFullYear();
+    const targetDate = new Date(targetYear, 11, 8);
 
-  const days = Math.round((targetDate - today) / 864e5);
+    const age = targetYear - 2003;
+    const days = Math.round((targetDate - today) / 864e5);
 
-  box.innerHTML = days === 0
-    ? "★ <strong>お誕生日おめでとう！！！</strong> ★"
-    : `compleanno tra <strong>${days}</strong> ${days === 1 ? "giorno" : "giorni"} ♥`;
+    box.innerHTML = days === 0
+      ? `★ <strong>auguriiiii (${age} anni)！！！</strong> ★`
+      : `compleanno (${age} anni) tra <strong>${days}</strong> ${days === 1 ? "giorno" : "giorni"} ♥`;
 
-  letterBody.prepend(box);
-}
+    letterBody.prepend(box);
+  }
   // 3. barra LCD = play/pausa dal mini player
   const mini = $("nowPlayingMini"), audio = $("audioPlayer");
   if (mini && audio) mini.addEventListener("click", () => (audio.paused ? audio.play().catch(() => {}) : audio.pause()));
@@ -1881,7 +1886,7 @@ const EGG_MESSAGES = {
 })();
 
 // ==========================================
-// 8. TODO (appunti + checklist + calendario) & TIMER
+// 8. TODO (appunti + checklist + calendario) & BOX
 // ==========================================
 (() => {
   const $ = byId;
@@ -1889,7 +1894,7 @@ const EGG_MESSAGES = {
   const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const pad = (n) => String(n).padStart(2, "0");
 
-  // ---------- BOX: cambio sezione (TODO / TIMER / LUOGHI / SUONERIE) ----------
+  // ---------- BOX: cambio sezione (TODO / SITES / LUOGHI / PHOTO / SUONERIE) ----------
   const switchBtns = document.querySelectorAll("#boxSwitcher .retro-btn");
   const boxSecs = document.querySelectorAll(".box-sec");
   switchBtns.forEach((b) => b.addEventListener("click", () => {

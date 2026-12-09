@@ -19,6 +19,11 @@
   <canvas id="c" width="360" height="560"></canvas>
 </div>
 <script>
+  // Dentro games/index.html: bottone per tornare al menu dei giochi
+function tornaAiGiochi() {
+  document.getElementById("schermataGioco").style.display = "none";
+  document.getElementById("menuGiochi").style.display = "grid";
+}
 const cv = document.getElementById("c"), g = cv.getContext("2d"), W = 360, H = 560;
 const HI_KEY = "extra_blockblaster_hi_francesca"; let hi = +localStorage.getItem(HI_KEY) || 0;
 const $ = (i) => document.getElementById(i);
