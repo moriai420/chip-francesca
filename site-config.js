@@ -26,7 +26,7 @@ window.SITE = {
   ],
   // codice d'ingresso (8 dicembre -> 0812)
   unlockCode: "0812",
-  storagePrefixes: ["francesca_", "nfc_"],
+  storagePrefixes: ["francesca_", "nfc_", "mori_sites_"],
   dbNames: ["francesca_blobs_v1"],
   contact: {
     whatsapp: "+39 3519190662",
