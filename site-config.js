@@ -3,8 +3,17 @@ window.SITE = {
   id: "francesca",
   name: "SOFT.SIGNAL // FRANCESCA'S",
    // Alza "version" quando aggiorni: fa comparire il pallino "Novità"
-  version: 6,
+  version: 7,
   changelog: [
+    {
+      v: 7,
+      date: "14/12/2026",
+      items: [
+        "tolta la funzione offline e il messaggio in alto",
+        "il sito chiede al telefono di non cancellarti i dati anche se non lo apri per tanto",
+        "icona del sito sulla schermata Home al posto dell'iniziale"
+      ]
+    },
     {
       v: 6,
       date: "10/12/2026",
@@ -25,29 +34,5 @@ window.SITE = {
     whatsapp: "+39 3519190662",
     intro: "vuoi dirmi qualcosa? scegli un messaggio o scrivine uno.",
     presets: ["pensami!", "chiamami quando puoi", "ti voglio bene ♥"]
-  },
-  offlineAssets: [
-    "assets/audio/canzone1.mp3",
-    "assets/audio/canzone2.mp3",
-    "assets/audio/canzone3.mp3",
-    "assets/foto/citta1.jpg",
-    "assets/foto/citta2.jpg",
-    "assets/foto/citta3.jpg",
-    "assets/foto/citta4.jpg",
-    "assets/foto/citta5.jpg",
-    "assets/foto/citta6.jpg",
-    "assets/foto/citta7.jpg",
-    "assets/foto/cover1.gif",
-    "assets/foto/cover1.jpg",
-    "assets/foto/cover2.jpg",
-    "assets/foto/cover3.jpg",
-    "assets/foto/icon-192.png",
-    "assets/foto/icona-sito.gif",
-    "assets/foto/mare1.jpg",
-    "assets/foto/mare2.jpg",
-    "assets/foto/mare3.jpg",
-    "assets/foto/mare4.jpg",
-    "assets/foto/mare5.jpg",
-    "assets/foto/sfondo.jpg"
-  ]
+  }
 };
