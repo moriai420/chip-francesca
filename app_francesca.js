@@ -1865,54 +1865,8 @@ renderDiaryEntries();
   if (hint) hint.textContent = "Frecce, pulsanti o swipe sul gioco.";
 
   // 6. bubble wrap infinito
-  const grid = $("bubbleGrid"),
-    cnt = $("bubbleCount"),
-    tot = $("bubbleTotal"),
-    KEY = "francesca_bubbles_total_v1";
-  if (grid) {
-    let total = Number(localStorage.getItem(KEY) || 0),
-      left = 0;
-    const N = () => (window.innerWidth >= 700 ? 64 : 48);
-    const fill = () => {
-      grid.innerHTML = "";
-      left = N();
-      for (let i = 0; i < left; i++) {
-        const b = document.createElement("div");
-        b.className = "bubble";
-        grid.appendChild(b);
-      }
-      cnt.textContent = "0";
-    };
-    const popEl = (el) => {
-      if (!el || !el.classList.contains("bubble") || el.classList.contains("popped")) return;
-      el.classList.add("popped");
-      buzz(15);
-      pop(300 + Math.random() * 500);
-      total++;
-      left--;
-      cnt.textContent = String(N() - left);
-      tot.textContent = total;
-      try {
-        localStorage.setItem(KEY, String(total));
-      } catch {}
-      if (left === 0) setTimeout(fill, 600);
-    };
-    let down = false;
-    grid.addEventListener("pointerdown", (e) => {
-      down = true;
-      popEl(e.target);
-    });
-    grid.addEventListener("pointermove", (e) => {
-      if (down) popEl(document.elementFromPoint(e.clientX, e.clientY));
-    });
-    ["pointerup", "pointercancel", "pointerleave"].forEach((t) => grid.addEventListener(t, () => (down = false)));
-    $("resetBubblesBtn").addEventListener("click", fill);
-    tot.textContent = total;
-    fill();
-  }
 })();
 // ===== EXTRAS 2: personalizza qui i testi! =====
-const OPEN_WHEN = [];
 const FORTUNES = [
   "previsione di oggi: un uomo dirà una cosa a caso e tu lo guarderai come si guarda un bug. ha ragione solo il tuo sguardo. ♡",
   "oggi il tuo oroscopo dice: acquario ascendente tribunale. evita di firmare cose, ma se serve un alibi sai a chi chiedere.",
@@ -1968,46 +1922,6 @@ const EGG_MESSAGES = {
   };
 
   // --- OPEN WHEN ---
-  const list = $("owList");
-  if (list) {
-    const opened = get("francesca_openwhen_v1", {});
-    OPEN_WHEN.forEach((it) => {
-      const locked = it.unlock && new Date() < new Date(it.unlock + "T00:00:00");
-      const div = document.createElement("div");
-      div.className = "ow-item" + (locked ? " locked" : "") + (opened[it.id] && !locked ? " open" : "");
-      const head = document.createElement("button");
-      head.type = "button";
-      head.className = "ow-head";
-      const t = document.createElement("span");
-      t.textContent = it.label;
-      const st = document.createElement("span");
-      const upd = () =>
-        (st.textContent = locked
-          ? "🔒 " + new Date(it.unlock).toLocaleDateString("it-IT")
-          : div.classList.contains("open")
-            ? "✉ aperta"
-            : "✉ apri");
-      head.append(t, st);
-      const body = document.createElement("div");
-      body.className = "ow-body";
-      body.textContent = it.text;
-      head.addEventListener("click", () => {
-        if (locked) {
-          head.classList.add("shake");
-          setTimeout(() => head.classList.remove("shake"), 500);
-          if (navigator.vibrate) navigator.vibrate(30);
-          return;
-        }
-        div.classList.toggle("open");
-        opened[it.id] = true;
-        set("francesca_openwhen_v1", opened);
-        upd();
-      });
-      div.append(head, body);
-      list.appendChild(div);
-      upd();
-    });
-  }
 
   // --- BISCOTTO (una frase diversa ogni giorno, uguale per tutto il giorno) ---
   const cookie = $("cookieBtn"),
@@ -2081,15 +1995,6 @@ const EGG_MESSAGES = {
 // ===== EXTRAS 3 (personalizza le costanti qui) =====
 (() => {
   const FRIEND_SINCE = "2025-11-22"; // metti qui la data (AAAA-MM-GG) per mostrare il contatore "insieme da"
-  const BUCKET = [
-    "mangiare sushi insieme",
-    "maratona di film con tutti gli snack",
-    "tornare al mare",
-    "un viaggio solo noi due",
-    "una foto in un photobooth vero",
-    "un concerto",
-    "una serata senza telefono (ci proviamo)",
-  ];
 
   const $ = (id) => document.getElementById(id);
   const get = (k, d) => {
@@ -2134,53 +2039,6 @@ const EGG_MESSAGES = {
   }
 
   // BUCKET LIST
-  const bl = $("bucketList");
-  if (bl) {
-    let items = get("francesca_bucket_v1", null) || BUCKET.map((t) => ({ t, d: false, own: false }));
-    const save = () => set("francesca_bucket_v1", items);
-    const draw = () => {
-      bl.innerHTML = "";
-      items.forEach((it, k) => {
-        const r = mk("label", "bk" + (it.d ? " done" : "")),
-          c = mk("input");
-        c.type = "checkbox";
-        c.checked = it.d;
-        c.onchange = () => {
-          it.d = c.checked;
-          save();
-          buzz(15);
-          draw();
-        };
-        r.append(c, mk("span", "", it.t));
-        if (it.own) {
-          const x = mk("button", "delete-note-btn", "✕");
-          x.type = "button";
-          x.onclick = (e) => {
-            e.preventDefault();
-            items.splice(k, 1);
-            save();
-            draw();
-          };
-          r.append(x);
-        }
-        bl.append(r);
-      });
-      $("bucketCount").textContent = `${items.filter((i) => i.d).length}/${items.length} fatte`;
-    };
-    $("bucketAddBtn").onclick = () => {
-      const inp = $("bucketInput"),
-        t = inp.value.trim();
-      if (!t) return;
-      items.push({ t, d: false, own: true });
-      inp.value = "";
-      save();
-      draw();
-    };
-    $("bucketInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") $("bucketAddBtn").click();
-    });
-    draw();
-  }
 
   // INTRO "BOOT" dopo il codice
   const lock = $("lockScreen");
