@@ -1317,3 +1317,72 @@ body.leopard-bg {
 .rg-dl { display: block; text-align: center; text-decoration: none; }
 .rg-steps { margin: 12px 0 0; padding-left: 20px; font-size: 12px; line-height: 1.6; }
 .rg-steps li { margin-bottom: 4px; }
+
+
+/* === PAC-MAN 80s ARCADE (tema arancione/marrone scuro FRANCESCA) === */
+.arcade-font { font-family: "Press Start 2P", "Space Mono", monospace; }
+.pacman-arcade-frame.francesca-pac-frame {
+  background: radial-gradient(circle at 50% 0%, #5c2200 0%, #140903 72%);
+  border: 3px solid #ff7a00;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: inset 0 0 22px rgba(255,122,0,0.34), 3px 3px 0 var(--border-dark, #6e2900);
+  color: #fff;
+  margin-bottom: 10px;
+}
+.pac-hud {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  font-size: 9px;
+  line-height: 1.5;
+  margin-bottom: 8px;
+  color: #fff;
+}
+.pac-hud-lbl { color: #ffb066; font-size: 8px; }
+#pacLives { color: #ffd84d; letter-spacing: 2px; }
+.pac-canvas-wrap {
+  position: relative;
+  border: 2px solid #ff7a00;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #120904;
+}
+#game-pacman #pacCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 17 / 15;
+  background: #120904;
+  border: 0;
+  margin: 0 auto;
+  touch-action: none;
+}
+.pac-crt {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,0.16) 0 1px, transparent 1px 3px);
+}
+.pac-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(18,9,4,0.62);
+  text-align: center;
+  padding: 12px;
+}
+.pac-overlay.hidden { display: none; }
+.pac-ov-title { font-size: 15px; color: #ff7a00; text-shadow: 2px 2px 0 #3a1800; }
+.pac-ov-sub { font-size: 9px; color: #fff; }
+.pac-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+  margin-top: 8px;
+}
+@keyframes arcadeBlink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0.28; } }
+.arcade-blink { animation: arcadeBlink 0.9s steps(2, start) infinite; }
